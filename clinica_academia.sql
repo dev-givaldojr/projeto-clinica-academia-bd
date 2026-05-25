@@ -1,14 +1,7 @@
--- ===========================================
--- PROJETO DE DOCUMENTAÇÃO TÉCNICA - BANCO DE DADOS
--- TEMA: Sistemas para Clínicas de Academia
--- ===========================================
-
 CREATE DATABASE IF NOT EXISTS clinica_academia;
 USE clinica_academia;
 
--- ===========================================
--- CRIAÇÃO DAS TABELAS (10 Tabelas)
--- ===========================================
+-- CRIAÇÃO DAS TABELAS
 
 
 CREATE TABLE cliente (
@@ -106,11 +99,9 @@ CREATE TABLE faturamento (
     FOREIGN KEY (agendamento_id) REFERENCES agendamento(id)
 );
 
--- ===========================================
--- INSERÇÃO DE DADOS (50 Registros por Tabela)
--- ===========================================
+-- INSERÇÃO DE DADOS
 
--- Inserindo 50 Clientes
+-- Clientes
 INSERT INTO cliente (nome, cpf, data_nascimento, genero, telefone, email, endereco) VALUES ('Cliente Silva 1', '111.222.333-01', '1990-01-02', 'F', '81999990001', 'cliente1@email.com', 'Rua Cliente 1, Olinda');
 INSERT INTO cliente (nome, cpf, data_nascimento, genero, telefone, email, endereco) VALUES ('Cliente Silva 2', '111.222.333-02', '1990-01-03', 'M', '81999990002', 'cliente2@email.com', 'Rua Cliente 2, Olinda');
 INSERT INTO cliente (nome, cpf, data_nascimento, genero, telefone, email, endereco) VALUES ('Cliente Silva 3', '111.222.333-03', '1990-01-04', 'F', '81999990003', 'cliente3@email.com', 'Rua Cliente 3, Olinda');
@@ -162,7 +153,7 @@ INSERT INTO cliente (nome, cpf, data_nascimento, genero, telefone, email, endere
 INSERT INTO cliente (nome, cpf, data_nascimento, genero, telefone, email, endereco) VALUES ('Cliente Silva 49', '111.222.333-49', '1990-01-22', 'F', '81999990049', 'cliente49@email.com', 'Rua Cliente 49, Olinda');
 INSERT INTO cliente (nome, cpf, data_nascimento, genero, telefone, email, endereco) VALUES ('Cliente Silva 50', '111.222.333-50', '1990-01-23', 'M', '81999990050', 'cliente50@email.com', 'Rua Cliente 50, Olinda');
 
--- Inserindo 50 Especialidades
+-- Especialidades
 INSERT INTO especialidade (nome, descricao) VALUES ('Nutrição Especialidade 1', 'Descrição da especialidade 1');
 INSERT INTO especialidade (nome, descricao) VALUES ('Ortopedia Especialidade 2', 'Descrição da especialidade 2');
 INSERT INTO especialidade (nome, descricao) VALUES ('Educação Física Especialidade 3', 'Descrição da especialidade 3');
@@ -214,7 +205,7 @@ INSERT INTO especialidade (nome, descricao) VALUES ('Pilates Especialidade 48', 
 INSERT INTO especialidade (nome, descricao) VALUES ('Cardiologia Especialidade 49', 'Descrição da especialidade 49');
 INSERT INTO especialidade (nome, descricao) VALUES ('Fisioterapia Especialidade 50', 'Descrição da especialidade 50');
 
--- Inserindo 50 Profissionais
+-- Profissionais
 INSERT INTO profissional (nome, cpf, crm_cref, telefone, especialidade_id) VALUES ('Profissional 1', '222.333.444-01', 'CRM-PE 1001', '81988880001', 2);
 INSERT INTO profissional (nome, cpf, crm_cref, telefone, especialidade_id) VALUES ('Profissional 2', '222.333.444-02', 'CRM-PE 1002', '81988880002', 3);
 INSERT INTO profissional (nome, cpf, crm_cref, telefone, especialidade_id) VALUES ('Profissional 3', '222.333.444-03', 'CRM-PE 1003', '81988880003', 4);
@@ -266,7 +257,7 @@ INSERT INTO profissional (nome, cpf, crm_cref, telefone, especialidade_id) VALUE
 INSERT INTO profissional (nome, cpf, crm_cref, telefone, especialidade_id) VALUES ('Profissional 49', '222.333.444-49', 'CRM-PE 1049', '81988880049', 50);
 INSERT INTO profissional (nome, cpf, crm_cref, telefone, especialidade_id) VALUES ('Profissional 50', '222.333.444-50', 'CRM-PE 1050', '81988880050', 1);
 
--- Inserindo 50 Servicos
+-- Servicos
 INSERT INTO servico (nome, descricao, valor, especialidade_id) VALUES ('Serviço de Saúde 1', 'Atendimento padrão 1', 52.5, 2);
 INSERT INTO servico (nome, descricao, valor, especialidade_id) VALUES ('Serviço de Saúde 2', 'Atendimento padrão 2', 55.0, 3);
 INSERT INTO servico (nome, descricao, valor, especialidade_id) VALUES ('Serviço de Saúde 3', 'Atendimento padrão 3', 57.5, 4);
@@ -318,7 +309,7 @@ INSERT INTO servico (nome, descricao, valor, especialidade_id) VALUES ('Serviço
 INSERT INTO servico (nome, descricao, valor, especialidade_id) VALUES ('Serviço de Saúde 49', 'Atendimento padrão 49', 172.5, 50);
 INSERT INTO servico (nome, descricao, valor, especialidade_id) VALUES ('Serviço de Saúde 50', 'Atendimento padrão 50', 175.0, 1);
 
--- Inserindo 50 Salas
+-- Salas
 INSERT INTO sala (numero, descricao, capacidade) VALUES ('S001', 'Sala de Atendimento 1', 2);
 INSERT INTO sala (numero, descricao, capacidade) VALUES ('S002', 'Sala de Atendimento 2', 3);
 INSERT INTO sala (numero, descricao, capacidade) VALUES ('S003', 'Sala de Atendimento 3', 4);
@@ -370,7 +361,7 @@ INSERT INTO sala (numero, descricao, capacidade) VALUES ('S048', 'Sala de Atendi
 INSERT INTO sala (numero, descricao, capacidade) VALUES ('S049', 'Sala de Atendimento 49', 5);
 INSERT INTO sala (numero, descricao, capacidade) VALUES ('S050', 'Sala de Atendimento 50', 1);
 
--- Inserindo 50 Agendamentos
+-- Agendamentos
 INSERT INTO agendamento (data_hora, status, cliente_id, profissional_id, servico_id, sala_id) VALUES ('2026-06-02 14:00:00', 'Realizado', 1, 1, 1, 1);
 INSERT INTO agendamento (data_hora, status, cliente_id, profissional_id, servico_id, sala_id) VALUES ('2026-06-03 14:00:00', 'Realizado', 2, 2, 2, 2);
 INSERT INTO agendamento (data_hora, status, cliente_id, profissional_id, servico_id, sala_id) VALUES ('2026-06-04 14:00:00', 'Agendado', 3, 3, 3, 3);
@@ -422,7 +413,7 @@ INSERT INTO agendamento (data_hora, status, cliente_id, profissional_id, servico
 INSERT INTO agendamento (data_hora, status, cliente_id, profissional_id, servico_id, sala_id) VALUES ('2026-06-20 14:00:00', 'Realizado', 49, 49, 49, 49);
 INSERT INTO agendamento (data_hora, status, cliente_id, profissional_id, servico_id, sala_id) VALUES ('2026-06-21 14:00:00', 'Realizado', 50, 50, 50, 50);
 
--- Inserindo 50 Prontuários
+-- Prontuários
 INSERT INTO prontuario (cliente_id, data_criacao, observacoes_gerais) VALUES (1, '2026-01-02', 'Prontuário criado para acompanhamento 1');
 INSERT INTO prontuario (cliente_id, data_criacao, observacoes_gerais) VALUES (2, '2026-01-03', 'Prontuário criado para acompanhamento 2');
 INSERT INTO prontuario (cliente_id, data_criacao, observacoes_gerais) VALUES (3, '2026-01-04', 'Prontuário criado para acompanhamento 3');
@@ -474,7 +465,7 @@ INSERT INTO prontuario (cliente_id, data_criacao, observacoes_gerais) VALUES (48
 INSERT INTO prontuario (cliente_id, data_criacao, observacoes_gerais) VALUES (49, '2026-01-22', 'Prontuário criado para acompanhamento 49');
 INSERT INTO prontuario (cliente_id, data_criacao, observacoes_gerais) VALUES (50, '2026-01-23', 'Prontuário criado para acompanhamento 50');
 
--- Inserindo 50 Registros Clínicos
+-- Registros Clínicos
 INSERT INTO registro_clinico (prontuario_id, agendamento_id, descricao_atendimento, prescricao, data_registro) VALUES (1, 1, 'Atendimento realizado sem intercorrências 1', 'Prescrição de exercícios 1', '2026-06-02 15:00:00');
 INSERT INTO registro_clinico (prontuario_id, agendamento_id, descricao_atendimento, prescricao, data_registro) VALUES (2, 2, 'Atendimento realizado sem intercorrências 2', 'Prescrição de exercícios 2', '2026-06-03 15:00:00');
 INSERT INTO registro_clinico (prontuario_id, agendamento_id, descricao_atendimento, prescricao, data_registro) VALUES (3, 3, 'Atendimento realizado sem intercorrências 3', 'Prescrição de exercícios 3', '2026-06-04 15:00:00');
@@ -526,7 +517,7 @@ INSERT INTO registro_clinico (prontuario_id, agendamento_id, descricao_atendimen
 INSERT INTO registro_clinico (prontuario_id, agendamento_id, descricao_atendimento, prescricao, data_registro) VALUES (49, 49, 'Atendimento realizado sem intercorrências 49', 'Prescrição de exercícios 49', '2026-06-20 15:00:00');
 INSERT INTO registro_clinico (prontuario_id, agendamento_id, descricao_atendimento, prescricao, data_registro) VALUES (50, 50, 'Atendimento realizado sem intercorrências 50', 'Prescrição de exercícios 50', '2026-06-21 15:00:00');
 
--- Inserindo 50 Equipamentos
+-- Equipamentos
 INSERT INTO equipamento (nome, tipo, data_aquisicao, sala_id) VALUES ('Equipamento 1', 'Musculação', '2025-01-02', 1);
 INSERT INTO equipamento (nome, tipo, data_aquisicao, sala_id) VALUES ('Equipamento 2', 'Cardio', '2025-01-03', 2);
 INSERT INTO equipamento (nome, tipo, data_aquisicao, sala_id) VALUES ('Equipamento 3', 'Musculação', '2025-01-04', 3);
@@ -578,7 +569,7 @@ INSERT INTO equipamento (nome, tipo, data_aquisicao, sala_id) VALUES ('Equipamen
 INSERT INTO equipamento (nome, tipo, data_aquisicao, sala_id) VALUES ('Equipamento 49', 'Musculação', '2025-01-22', 49);
 INSERT INTO equipamento (nome, tipo, data_aquisicao, sala_id) VALUES ('Equipamento 50', 'Cardio', '2025-01-23', 50);
 
--- Inserindo 50 Faturamentos
+-- Faturamentos
 INSERT INTO faturamento (agendamento_id, valor_total, data_vencimento, data_pagamento, status_pagamento) VALUES (1, 52.5, '2026-07-02', NULL, 'Pendente');
 INSERT INTO faturamento (agendamento_id, valor_total, data_vencimento, data_pagamento, status_pagamento) VALUES (2, 55.0, '2026-07-03', '2026-06-03', 'Pago');
 INSERT INTO faturamento (agendamento_id, valor_total, data_vencimento, data_pagamento, status_pagamento) VALUES (3, 57.5, '2026-07-04', NULL, 'Pendente');
@@ -630,9 +621,7 @@ INSERT INTO faturamento (agendamento_id, valor_total, data_vencimento, data_paga
 INSERT INTO faturamento (agendamento_id, valor_total, data_vencimento, data_pagamento, status_pagamento) VALUES (49, 172.5, '2026-07-22', NULL, 'Pendente');
 INSERT INTO faturamento (agendamento_id, valor_total, data_vencimento, data_pagamento, status_pagamento) VALUES (50, 175.0, '2026-07-23', '2026-06-23', 'Pago');
 
--- ===========================================
--- 15 SELECT SIMPLES
--- ===========================================
+-- SELECT SIMPLES
 
 SELECT * FROM cliente;
 SELECT nome, cpf FROM cliente;
@@ -650,9 +639,7 @@ SELECT * FROM prontuario;
 SELECT * FROM equipamento;
 SELECT * FROM faturamento;
 
--- ===========================================
--- 15 SELECT COM WHERE
--- ===========================================
+-- SELECT COM WHERE
 
 SELECT * FROM cliente WHERE genero = 'F';
 SELECT nome, email FROM cliente WHERE id > 25;
@@ -670,9 +657,7 @@ SELECT * FROM equipamento WHERE tipo = 'Musculação';
 SELECT * FROM faturamento WHERE status_pagamento = 'Pendente';
 SELECT * FROM faturamento WHERE valor_total > 150.00;
 
--- ===========================================
--- 10 JOINs
--- ===========================================
+-- JOINs
 
 SELECT p.nome AS profissional, e.nome AS especialidade FROM profissional p JOIN especialidade e ON p.especialidade_id = e.id;
 SELECT s.nome AS servico, e.nome AS especialidade FROM servico s JOIN especialidade e ON s.especialidade_id = e.id;
@@ -685,9 +670,7 @@ SELECT rc.descricao_atendimento, pr.observacoes_gerais FROM registro_clinico rc 
 SELECT e.nome AS equipamento, s.numero AS sala FROM equipamento e JOIN sala s ON e.sala_id = s.id;
 SELECT f.valor_total, c.nome AS cliente FROM faturamento f JOIN agendamento a ON f.agendamento_id = a.id JOIN cliente c ON a.cliente_id = c.id;
 
--- ===========================================
--- 3 FUNÇÕES DE CADA (COUNT, SUM, AVG) - Total 9
--- ===========================================
+-- 3 FUNÇÕES DE CADA (COUNT, SUM, AVG)
 
 -- COUNT
 SELECT COUNT(*) AS total_clientes FROM cliente;
@@ -702,9 +685,7 @@ SELECT AVG(valor) AS media_valor_servicos FROM servico;
 SELECT AVG(valor_total) AS ticket_medio_faturamento FROM faturamento;
 SELECT especialidade_id, AVG(valor) AS media_valor_por_especialidade FROM servico GROUP BY especialidade_id;
 
--- ===========================================
--- 10 UPDATEs
--- ===========================================
+-- UPDATEs
 
 UPDATE cliente SET telefone = '81900000001' WHERE id = 1;
 UPDATE especialidade SET descricao = 'Descrição Atualizada' WHERE id = 2;
@@ -717,9 +698,7 @@ UPDATE registro_clinico SET prescricao = 'Manter exercícios leves' WHERE id = 8
 UPDATE equipamento SET tipo = 'Funcional' WHERE id = 9;
 UPDATE faturamento SET status_pagamento = 'Pago', data_pagamento = '2026-06-25' WHERE id = 9;
 
--- ===========================================
--- 10 DELETEs
--- ===========================================
+-- DELETEs
 
 -- Excluindo registros filhos primeiro para evitar erro de Foreign Key
 DELETE FROM faturamento WHERE id = 46;
